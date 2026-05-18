@@ -1,5 +1,7 @@
 # ROM Deduper
 
+![ROM Deduper review TUI](static/image.png)
+
 A fast, safe CLI tool for finding and removing duplicate ROM variants from large retro gaming libraries.
 
 ROM sets in No-Intro and Redump format often contain multiple regional releases of the same game — USA, Japan, Europe, and more. ROM Deduper identifies these groups, scores each variant by your preferred region order and revision, and lets you review the plan before anything is touched. Files are never permanently deleted; duplicates are moved to a dated trash folder so they can be recovered at any time.
