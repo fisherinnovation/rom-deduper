@@ -1,0 +1,123 @@
+# ROM Deduper Configuration
+
+# Region priority — first match wins when selecting the "best" version
+# Add or reorder to match your preference
+region_priority:
+  - USA
+  - World
+  - Europe
+  - Australia
+  - Germany
+  - France
+  - Spain
+  - Italy
+  - Netherlands
+  - Sweden
+  - Norway
+  - Denmark
+  - Finland
+  - Portugal
+  - Russia
+  - Poland
+  - Brazil
+  - Korea
+  - China
+  - Japan
+  - Unknown
+
+# Language preference (used as tiebreaker)
+language_priority:
+  - English
+  - French
+  - German
+  - Spanish
+  - Italian
+  - Portuguese
+  - Dutch
+  - Swedish
+  - Norwegian
+  - Danish
+  - Finnish
+  - Russian
+  - Polish
+  - Korean
+  - Chinese
+  - Japanese
+
+# File extensions to treat as ROMs (case-insensitive)
+rom_extensions:
+  # Nintendo
+  - .nes
+  - .unf
+  - .sfc
+  - .smc
+  - .swc
+  - .fig
+  - .n64
+  - .z64
+  - .v64
+  - .gb
+  - .gbc
+  - .gba
+  - .nds
+  - .3ds
+  - .cia
+  - .gcm
+  - .gcz
+  - .iso
+  - .wbfs
+  - .xci
+  - .nsp
+  # Sony
+  - .bin
+  - .cue
+  - .img
+  - .mdf
+  - .cso
+  - .pbp
+  # Sega
+  - .md
+  - .gen
+  - .smd
+  - .sms
+  - .gg
+  - .gdi
+  - .cdi
+  - .chd
+  # Arcade / other
+  - .zip
+  - .7z
+  - .a26
+  - .a52
+  - .a78
+  - .lnx
+  - .pce
+  - .ws
+  - .wsc
+  - .neo
+  - .rom
+
+# Extensions that should be skipped when deduplicating
+# (they are often companion files that travel with a .bin/.img)
+companion_extensions:
+  - .cue
+  - .toc
+  - .gdi
+  - .ccd
+  - .sub
+  - .sbi
+
+# Trash folder name (created inside the scanned root)
+trash_folder: .rom_deduper_trash
+
+# If true, files with no region tag are treated as lower priority than tagged files
+penalize_untagged: true
+
+# Minimum group size to show in the TUI (1 = show everything, 2 = only show games with duplicates)
+min_group_size: 1
+
+# Remove empty directories after moving files to trash.
+# Directories left empty anywhere under the scanned root (excluding the trash
+# folder itself) will be permanently deleted. Safe because empty dirs hold no data.
+# Can also be toggled per-run via --remove-empty-dirs / -e flag, or the 'e' key in the TUI.
+remove_empty_dirs: false
